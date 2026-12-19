@@ -1,0 +1,6 @@
+{
+  "name": "Tucker Electric — Newark, NY Electrician",
+  "description": "Licensed residential and commercial electrical contracting by John Tucker serving Newark, Wayne County, the Finger Lakes, Rochester, and Upstate New York.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
