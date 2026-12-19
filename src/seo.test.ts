@@ -116,11 +116,17 @@ test('strict brand color palette and clickable tel links are enforced', () => {
   }
 });
 
-test('robots.txt and sitemap.xml are valid', () => {
+test('robots.txt and sitemap.xml are valid and match finalized GitHub Pages URL', () => {
+  const siteUrl = 'https://celestialkittieannie.github.io/TE-Webpage/';
+  assert.doesNotMatch(html, /tuckerelectricny\.github\.io/);
+  assert.match(html, new RegExp(`<link rel="canonical" href="${siteUrl}">`));
+  assert.match(html, new RegExp(`<meta property="og:url" content="${siteUrl}">`));
+  assert.match(html, new RegExp(`"url": "${siteUrl}"`));
+
   assert.match(robots, /User-agent:\s*\*/);
   assert.match(robots, /Allow:\s*\//);
-  assert.match(robots, /Sitemap:\s*https:\/\/.*\/sitemap\.xml/);
+  assert.match(robots, new RegExp(`Sitemap:\\s*${siteUrl}sitemap\\.xml`));
 
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
-  assert.match(sitemap, /<loc>https:\/\/.*<\/loc>/);
+  assert.match(sitemap, new RegExp(`<loc>${siteUrl}</loc>`));
 });

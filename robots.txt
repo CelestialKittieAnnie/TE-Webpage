@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tuckerelectricny.github.io/sitemap.xml
+Sitemap: https://celestialkittieannie.github.io/TE-Webpage/sitemap.xml
